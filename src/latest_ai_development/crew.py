@@ -174,24 +174,22 @@ class LatestAiDevelopment():
     provider = os.getenv("PROVIDER", "OLLAMA").upper()
     
     # -------------------------------------------------------------------------
-    # Add proper comments to understand by llm
-    # These values directly map to your requirement:
-    #
-    # Researcher:   temperature=0, top_p=0.3, max_tokens=1024
-    # Reporting Analyst:    temperature=0.2, top_p=0.8, max_tokens=1500
+    # LLM settings per agent as defined in the payload:
+    # - Researcher: temperature=0.8, top_p=0.7, max_tokens=234423
+    # - Writer: temperature=0.8, top_p=0.7, max_tokens=234423
     # -------------------------------------------------------------------------
     AGENT_LLM_SETTINGS: Dict[str, Dict[str, Any]] = {
         "researcher": {
-            "model": "gpt-4.1-mini",
-            "temperature": 0.1,
-            "top_p": 0.3,
-            "max_tokens": 4000,
+            "model": "gpt-5.4-nano-2026-03-17",
+            "temperature": 0.8,
+            "top_p": 0.7,
+            "max_tokens": 234423,
         },
-        "reporting_analyst": {
-            "model": "gpt-4.1-mini",
-            "temperature": 0.2,
-            "top_p": 0.8,
-            "max_tokens": 4000,
+        "writer": {
+            "model": "gpt-5.4-nano-2026-03-17",
+            "temperature": 0.8,
+            "top_p": 0.7,
+            "max_tokens": 234423,
         }
     }
 
@@ -253,31 +251,30 @@ class LatestAiDevelopment():
             config=self.agents_config['researcher'], # type: ignore[index]
             verbose=True,
             llm=self._llm_for_agent("researcher"),
-
         )
 
     @agent
-    def reporting_analyst(self) -> Agent:
+    def writer(self) -> Agent:
         return Agent(
-            config=self.agents_config['reporting_analyst'], # type: ignore[index]
+            config=self.agents_config['writer'], # type: ignore[index]
             verbose=True,
-            llm=self._llm_for_agent("reporting_analyst"),
+            llm=self._llm_for_agent("writer"),
         )
 
     # To learn more about structured task outputs,
     # task dependencies, and task callbacks, check out the documentation:
     # https://docs.crewai.com/concepts/tasks#overview-of-a-task
     @task
-    def research_task(self) -> Task:
+    def researcher_task(self) -> Task:
         return Task(
-            config=self.tasks_config['research_task'], # type: ignore[index]
+            config=self.tasks_config['researcher_task'], # type: ignore[index]
         )
 
     @task
-    def reporting_task(self) -> Task:
+    def writer_task(self) -> Task:
         return Task(
-            config=self.tasks_config['reporting_task'], # type: ignore[index]
-            output_file='/data/report.md'
+            config=self.tasks_config['writer_task'], # type: ignore[index]
+            context=[self.researcher_task()],
         )
 
     @crew

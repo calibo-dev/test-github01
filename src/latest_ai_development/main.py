@@ -69,8 +69,7 @@ def run():
     Run the crew.
     """
     inputs = {
-        'topic': 'Clawdbot',
-        'current_year': str(datetime.now().year)
+        "topic": "Compose a beginner-friendly blog post about sustainable AI writing."
     }
     initialize_langsmith_tracing()
     from latest_ai_development.crew import LatestAiDevelopment
@@ -86,8 +85,7 @@ def train():
     Train the crew for a given number of iterations.
     """
     inputs = {
-        "topic": "Clawdbot",
-        'current_year': str(datetime.now().year)
+        "topic": "Draft an original blog post outlining key points for the selected topic."
     }
     initialize_langsmith_tracing()
     from latest_ai_development.crew import LatestAiDevelopment
@@ -116,8 +114,7 @@ def test():
     Test the crew execution and returns the results.
     """
     inputs = {
-        "topic": "AI LLMs",
-        "current_year": str(datetime.now().year)
+        "topic": "Explain core ideas for creating educational AI content."
     }
     initialize_langsmith_tracing()
     from latest_ai_development.crew import LatestAiDevelopment
@@ -144,8 +141,7 @@ def run_with_trigger():
 
     inputs = {
         "crewai_trigger_payload": trigger_payload,
-        "topic": "",
-        "current_year": ""
+        "topic": ""
     }
     initialize_langsmith_tracing()
     from latest_ai_development.crew import LatestAiDevelopment
@@ -161,7 +157,6 @@ def run_with_trigger():
 async def ask(request: TopicRequest):
     inputs = {
         "topic": request.topic,
-        "current_year": str(datetime.now().year)
     }
     from latest_ai_development.crew import LatestAiDevelopment
 
