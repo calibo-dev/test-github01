@@ -1,18 +1,18 @@
-research_task:
+researcher_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
+    Analyze {{topic}} to extract accurate, concise, and factual key points and
+    notes that serve as the foundation for a beginner-friendly blog post.
   expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
+    A set of clear, factual key points and notes (key_points) derived from the
+    topic for the Writer to compose the blog post.
   agent: researcher
 
-reporting_task:
+writer_task:
   description: >
-    Review the research context and write a concise report with short sections.
-    Focus on the 5 most important points only.
-    Keep the response compact, clear, and within a few paragraphs.
+    Transform the Researcher's key points into a complete, original, and well-
+    structured blog post of 600–800 words written in a formal tone with a clear
+    introduction, organized key sections, and a concise conclusion.
   expected_output: >
-    A concise markdown report covering the 5 most important findings with short sections.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    An original blog_post text of 600–800 words covering the provided key_points
+    in a formal tone suitable for beginners.
+  agent: writer
